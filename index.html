@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdulaziz Mostafa — Digital Card</title>
+<meta name="description" content="Engineer Abdulaziz Mostafa — Digital business card. 3D Printing, Custom Gifts, Prototypes & Business Solutions.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Tajawal:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#0a0a0c;
+  --card:#131318;
+  --card-2:#17171d;
+  --line:rgba(212,175,55,.28);
+  --gold:#d4af37;
+  --gold-2:#f5e39a;
+  --ink:#f2f0ea;
+  --muted:#9a9aa3;
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter','Tajawal',sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(212,175,55,.07), transparent 60%),
+    radial-gradient(800px 500px at 50% 110%, rgba(212,175,55,.05), transparent 60%);
+}
+.wrap{width:100%;max-width:430px;padding:28px 20px 56px}
+.reveal{opacity:0;transform:translateY(14px);animation:up .7s ease forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}
+.d4{animation-delay:.35s}.d5{animation-delay:.45s}.d6{animation-delay:.55s}
+@media (prefers-reduced-motion:reduce){
+  .reveal{animation:none;opacity:1;transform:none}
+  .medal::after{animation:none}
+}
+
+/* ---------- hero card ---------- */
+.hero{
+  background:linear-gradient(160deg,var(--card),var(--card-2));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:38px 24px 30px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(420px 200px at 50% 0%, rgba(212,175,55,.10), transparent 70%);
+  pointer-events:none;
+}
+.medal{
+  width:96px;height:96px;margin:0 auto 18px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(from 210deg,#8a6d1f,#d4af37,#f5e39a,#d4af37,#8a6d1f);
+  position:relative;overflow:hidden;
+  box-shadow:0 6px 24px rgba(212,175,55,.25), inset 0 0 0 3px #0a0a0c;
+}
+.medal span{
+  font-family:'Marcellus',serif;
+  font-size:34px;color:#1a1405;letter-spacing:1px;
+}
+.medal::after{
+  content:"";position:absolute;top:-20%;left:-60%;width:50%;height:140%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);
+  animation:shine 3.6s ease-in-out 1s infinite;
+}
+@keyframes shine{0%{left:-60%}45%,100%{left:130%}}
+.hero h1{
+  font-family:'Marcellus',serif;
+  font-size:29px;font-weight:400;letter-spacing:.5px;
+}
+.hero .role{
+  margin-top:6px;color:var(--gold);
+  font-size:12.5px;letter-spacing:3px;text-transform:uppercase;
+}
+.hero .role-ar{
+  margin-top:4px;color:var(--muted);
+  font-family:'Tajawal',sans-serif;font-size:13.5px;
+}
+.divider{
+  width:56px;height:1px;margin:18px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.msg{
+  text-align:left;
+  font-size:14.5px;line-height:1.75;color:#d8d5cc;
+  border-left:2px solid var(--gold);
+  padding:4px 0 4px 14px;
+}
+.msg b{color:var(--ink)}
+.msg .hi{color:var(--gold-2);font-family:'Marcellus',serif;font-size:16px;display:block;margin-bottom:4px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;border:0;cursor:pointer;text-decoration:none;
+  border-radius:14px;padding:15px 18px;margin-top:12px;
+  font:600 15px 'Inter','Tajawal',sans-serif;
+  transition:transform .15s ease,filter .15s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn-gold{
+  background:linear-gradient(135deg,#c9a437,#f0dd8f 55%,#c9a437);
+  color:#1a1405;
+  box-shadow:0 8px 22px rgba(212,175,55,.28);
+}
+.btn-ghost{
+  background:var(--card);
+  border:1px solid var(--line);
+  color:var(--ink);
+}
+.btn svg{width:19px;height:19px;flex:none}
+
+/* ---------- quick contact ---------- */
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.chip{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  text-decoration:none;color:var(--muted);
+  background:var(--card);border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;padding:14px 4px 11px;font-size:10.5px;
+  transition:border-color .2s,color .2s,transform .15s;
+}
+.chip:active{transform:scale(.95)}
+.chip:hover{border-color:var(--line);color:var(--ink)}
+.chip svg{width:22px;height:22px;color:var(--gold)}
+
+/* ---------- sections ---------- */
+.sec{margin-top:34px}
+.sec-title{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+}
+.sec-title h2{
+  font-family:'Marcellus',serif;font-weight:400;
+  font-size:19px;letter-spacing:1px;white-space:nowrap;
+}
+.sec-title .ar{font-family:'Tajawal',sans-serif;color:var(--muted);font-size:13px;white-space:nowrap}
+.sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc{
+  background:var(--card);border:1px solid rgba(255,255,255,.06);
+  border-radius:18px;padding:18px 14px;
+}
+.svc .ico{
+  width:38px;height:38px;border-radius:11px;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(212,175,55,.10);border:1px solid var(--line);
+}
+.svc .ico svg{width:20px;height:20px;color:var(--gold)}
+.svc h3{font-size:14px;font-weight:600;margin-bottom:3px}
+.svc p{font-family:'Tajawal',sans-serif;font-size:12px;color:var(--muted)}
+
+/* ---------- QR ---------- */
+.qrbox{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;text-align:center;
+}
+.qrframe{
+  display:inline-block;background:#fff;padding:12px;border-radius:14px;
+  box-shadow:0 0 0 1px rgba(212,175,55,.35), 0 10px 30px rgba(0,0,0,.5);
+}
+#qr img,#qr canvas{display:block;width:180px !important;height:180px !important}
+.qrbox p{margin-top:14px;color:var(--muted);font-size:12.5px;font-family:'Tajawal',sans-serif}
+
+footer{
+  margin-top:40px;text-align:center;color:#5c5c64;font-size:11px;letter-spacing:2px;
+  font-family:'Marcellus',serif;text-transform:uppercase;
+}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);
+  background:#1e1e26;border:1px solid var(--line);color:var(--ink);
+  padding:11px 20px;border-radius:100px;font-size:13px;
+  transition:transform .3s ease;z-index:50;white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero reveal d1">
+    <div class="medal"><span>AM</span></div>
+    <h1 id="fullName">Abdulaziz Mostafa</h1>
+    <div class="role">Engineer</div>
+    <div class="role-ar">مهندس سلامة وبيئة</div>
+    <div class="divider"></div>
+    <div class="msg">
+      <span class="hi">Welcome!</span>
+      I'm Engineer Abdulaziz Mostafa.<br>
+      Feel free to contact me via WhatsApp or email.<br>
+      <b>Kindly avoid calling until you have introduced yourself through WhatsApp first.</b><br>
+      Thank you for your understanding, and I look forward to connecting with you.
+    </div>
+    <button class="btn btn-gold" onclick="saveContact()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      Save Contact &nbsp;·&nbsp; حفظ جهة الاتصال
+    </button>
+    <button class="btn btn-ghost" onclick="shareCard()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg>
+      Share Card &nbsp;·&nbsp; مشاركة البطاقة
+    </button>
+  </section>
+
+  <!-- QUICK CONTACT -->
+  <section class="reveal d2">
+    <div class="grid5" id="quick">
+      <a class="chip" id="lnkPhone" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Phone
+      </a>
+      <a class="chip" id="lnkWa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a class="chip" id="lnkMail" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+      <a class="chip" id="lnkSnap" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 1.5c3.9 0 5.35 2.85 5.35 5.35 0 .77-.04 1.48-.07 2.12.4.2.87.13 1.24-.03.44-.19 1.06-.03 1.22.44.19.58-.35 1.02-.86 1.24-.53.23-1.24.42-1.4 1.02-.08.32.02.66.18.98 1.02 2.04 2.6 3.02 4.02 3.4.36.1.6.44.5.8-.22.85-1.6 1.14-2.5 1.28-.2.03-.36.18-.4.38-.06.3-.13.62-.28.84-.14.2-.36.28-.66.28-.5 0-1.1-.24-1.9-.24-.44 0-.9.06-1.34.28-.9.44-1.76 1.36-3.06 1.36s-2.16-.92-3.06-1.36c-.44-.22-.9-.28-1.34-.28-.8 0-1.4.24-1.9.24-.3 0-.52-.08-.66-.28-.15-.22-.22-.54-.28-.84a.475.475 0 0 0-.4-.38c-.9-.14-2.28-.43-2.5-1.28-.1-.36.14-.7.5-.8 1.42-.38 3-1.36 4.02-3.4.16-.32.26-.66.18-.98-.16-.6-.87-.79-1.4-1.02-.51-.22-1.05-.66-.86-1.24.16-.47.78-.63 1.22-.44.37.16.84.23 1.24.03-.03-.64-.07-1.35-.07-2.12 0-2.5 1.45-5.35 5.35-5.35z"/></svg>
+        Snapchat
+      </a>
+      <a class="chip" id="lnkTt" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        TikTok
+      </a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec reveal d3">
+    <div class="sec-title"><h2>Services</h2><span class="ar">الخدمات</span></div>
+    <div class="services">
+      <div class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        <h3>3D Printing</h3><p>طباعة ثلاثية الأبعاد بجودة عالية</p>
+      </div>
+      <div class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+        <h3>Custom Gifts</h3><p>هدايا ومجسمات مخصصة</p>
+      </div>
+      <div class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <h3>Prototypes</h3><p>نماذج أولية للمشاريع والأفكار</p>
+      </div>
+      <div class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <h3>Business Solutions</h3><p>حلول إنتاج للشركات والمشاريع</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QR -->
+  <section class="sec reveal d4">
+    <div class="sec-title"><h2>QR Code</h2><span class="ar">رمز البطاقة</span></div>
+    <div class="qrbox">
+      <div class="qrframe"><div id="qr"></div></div>
+      <p>امسح الرمز للوصول إلى البطاقة مباشرة</p>
+    </div>
+  </section>
+
+  <footer class="reveal d5">Aziz Digital Card · 2026</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======== عدّل بياناتك هنا فقط ======== */
+const CONFIG = {
+  firstName : "Abdulaziz",
+  lastName  : "Mostafa",
+  title     : "Safety & Environment Engineer",
+  org       : "Aziz 3D",
+  phone     : "+966540741337",
+  whatsapp  : "966540741337",
+  email     : "abdulaziz.i.m.mostafa@gmail.com",
+  snapchat  : "https://snapchat.com/add/azi.z39",
+  tiktok    : "https://tiktok.com/@azi.z392",
+  website   : location.href.split("#")[0]
+};
+/* ===================================== */
+
+const waMsg = encodeURIComponent("Hello Engineer Abdulaziz, I got your card 👋");
+document.getElementById("lnkPhone").href = "tel:" + CONFIG.phone;
+document.getElementById("lnkWa").href    = "https://wa.me/" + CONFIG.whatsapp + "?text=" + waMsg;
+document.getElementById("lnkMail").href  = "mailto:" + CONFIG.email;
+document.getElementById("lnkSnap").href  = CONFIG.snapchat;
+document.getElementById("lnkTt").href    = CONFIG.tiktok;
+
+new QRCode(document.getElementById("qr"), {
+  text: CONFIG.website, width: 180, height: 180,
+  colorDark: "#0a0a0c", colorLight: "#ffffff",
+  correctLevel: QRCode.CorrectLevel.M
+});
+
+function saveContact(){
+  const note = "Please introduce yourself via WhatsApp before calling. Thank you!";
+  const v = [
+    "BEGIN:VCARD","VERSION:3.0",
+    `N:${CONFIG.lastName};${CONFIG.firstName};;;`,
+    `FN:${CONFIG.firstName} ${CONFIG.lastName}`,
+    `TITLE:${CONFIG.title}`,
+    `ORG:${CONFIG.org}`,
+    `TEL;TYPE=CELL:${CONFIG.phone}`,
+    `EMAIL:${CONFIG.email}`,
+    `URL:${CONFIG.website}`,
+    `NOTE:${note}`,
+    "END:VCARD"
+  ].join("\r\n");
+  const blob = new Blob([v], {type:"text/vcard"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Abdulaziz-Mostafa.vcf";
+  document.body.appendChild(a); a.click(); a.remove();
+  toast("تم تجهيز جهة الاتصال ✓");
+}
+
+async function shareCard(){
+  const data = {
+    title: "Abdulaziz Mostafa — Digital Card",
+    text : "Engineer Abdulaziz Mostafa | 3D Printing & Business Solutions",
+    url  : CONFIG.website
+  };
+  if (navigator.share){
+    try{ await navigator.share(data); }catch(e){}
+  } else {
+    await navigator.clipboard.writeText(CONFIG.website);
+    toast("تم نسخ الرابط ✓");
+  }
+}
+
+let tmr;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(tmr);
+  tmr = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+</script>
+</body>
+</html>
